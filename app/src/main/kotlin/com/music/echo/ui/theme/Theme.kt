@@ -5,8 +5,10 @@ import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
@@ -28,7 +30,64 @@ import echo.music.iad1tya.constants.AppFont
 import echo.music.iad1tya.constants.SelectedFontKey
 import echo.music.iad1tya.utils.rememberPreference
 
-val DefaultThemeColor = Color(0xFFED5564)
+val DefaultThemeColor = Color(0xFFE87A3E)
+
+private fun loreColorScheme(darkTheme: Boolean): ColorScheme =
+  if (darkTheme) {
+    darkColorScheme(
+      primary = Color(0xFFE87A3E),
+      onPrimary = Color(0xFF1A0B02),
+      primaryContainer = Color(0xFF472412),
+      onPrimaryContainer = Color(0xFFFFD6C2),
+      secondary = Color(0xFF4BA3AD),
+      onSecondary = Color(0xFF041D20),
+      secondaryContainer = Color(0xFF173D42),
+      onSecondaryContainer = Color(0xFFC5EFF3),
+      tertiary = Color(0xFFF2A06B),
+      onTertiary = Color(0xFF241003),
+      tertiaryContainer = Color(0xFF3E2212),
+      onTertiaryContainer = Color(0xFFFFDFCC),
+      background = Color(0xFF0A1417),
+      onBackground = Color(0xFFF2F7F8),
+      surface = Color(0xFF0A1417),
+      onSurface = Color(0xFFF2F7F8),
+      surfaceVariant = Color(0xFF1B333A),
+      onSurfaceVariant = Color(0xFF9BB0B6),
+      surfaceDim = Color(0xFF070F11),
+      surfaceBright = Color(0xFF162B31),
+      surfaceContainerLowest = Color(0xFF070E10),
+      surfaceContainerLow = Color(0xFF0F1E22),
+      surfaceContainer = Color(0xFF13262B),
+      surfaceContainerHigh = Color(0xFF183037),
+      surfaceContainerHighest = Color(0xFF1F3B43),
+      outline = Color(0xFF35535B),
+      outlineVariant = Color(0xFF1F383F),
+    )
+  } else {
+    lightColorScheme(
+      primary = Color(0xFFD06228),
+      onPrimary = Color.White,
+      primaryContainer = Color(0xFFFFDBCA),
+      onPrimaryContainer = Color(0xFF3A1604),
+      secondary = Color(0xFF2B7A84),
+      onSecondary = Color.White,
+      secondaryContainer = Color(0xFFC5EFF3),
+      onSecondaryContainer = Color(0xFF041D20),
+      background = Color(0xFFF3F7F8),
+      onBackground = Color(0xFF0B1618),
+      surface = Color(0xFFF3F7F8),
+      onSurface = Color(0xFF0B1618),
+      surfaceVariant = Color(0xFFDCE7EA),
+      onSurfaceVariant = Color(0xFF425960),
+      surfaceContainerLowest = Color.White,
+      surfaceContainerLow = Color(0xFFECF2F4),
+      surfaceContainer = Color(0xFFE4ECEE),
+      surfaceContainerHigh = Color(0xFFDCE6E9),
+      surfaceContainerHighest = Color(0xFFD3E0E4),
+      outline = Color(0xFF6B848B),
+      outlineVariant = Color(0xFFBCCBD0),
+    )
+  }
 
 @Composable
 fun echomusicTheme(
@@ -67,11 +126,11 @@ fun echomusicTheme(
       }
     }
 
-  val useSystemDynamicColor =
+  val useLoreBrandTheme =
     !isNothingTheme &&
       !isCyberpunkTheme &&
       !isMonochrome &&
-      (themeColor == DefaultThemeColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S)
+      themeColor == DefaultThemeColor
 
   val baseColorScheme =
     if (isCyberpunkTheme) {
@@ -87,8 +146,8 @@ fun echomusicTheme(
           style = PaletteStyle.Monochrome,
         )
       remember(dynamicMono) { dynamicMono.toGrayscaleColorScheme() }
-    } else if (useSystemDynamicColor) {
-      if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+    } else if (useLoreBrandTheme) {
+      remember(darkTheme) { loreColorScheme(darkTheme) }
     } else {
       rememberDynamicColorScheme(
         seedColor = themeColor,
